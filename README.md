@@ -1,47 +1,92 @@
 # ContribHub
 
-ContribHub is a client-side web application designed to help developers discover high-quality, beginner-friendly open-source issues. It acts as an aggregator for "Good First Issues" and "Help Wanted" tags across both curated CNCF/LF foundations and the most popular global repositories on GitHub.
+![ContribHub UI Preview](https://via.placeholder.com/1200x600?text=ContribHub+Neobrutalist+UI) <!-- Replace with actual screenshot when available -->
+
+> **ContribHub** is a client-side web application designed to help developers discover high-quality, beginner-friendly open-source issues. It aggregates "Good First Issues" and "Help Wanted" labels across curated CNCF/LF foundations and top global GitHub repositories.
+
+---
+
+## Table of Contents
+
+1. [Features](#features)
+2. [Tech Stack](#tech-stack)
+3. [Installation & Setup](#installation--setup)
+4. [Usage](#usage)
+5. [Roadmap](#roadmap)
+6. [Contributing](#contributing)
+7. [License](#license)
+
+---
 
 ## Features
 
-- **Global Issue Aggregation:** Concurrently fetches live issues from a curated list of CNCF/LF projects (Kubernetes, Envoy, Keycloak, etc.) alongside any global GitHub repository with over 5,000 stars.
-- **Dynamic Filtering:** 
-  - Filter by Foundation (CNCF, LF AI, Top GitHub).
-  - Filter by Status (Available, Has PRs/Taken, Bookmarked).
-  - Filter by Programming Language (Go, TypeScript, Java, C++, Python, Rust).
-  - Filter by Project (Dynamically generated list based on fetched results).
-- **Persistent Bookmarking:** Save issues directly to your browser's local storage to build a personal backlog of tasks to tackle.
-- **UI State Persistence:** Your search queries and active filters are saved locally, ensuring you don't lose context upon page refresh.
-- **Rate Limit Handling:** Built-in capability to accept a GitHub Personal Access Token to drastically increase your hourly API request limit from 60 to 5,000.
-- **Language Detection:** Implements a heuristic algorithm to parse issue labels and correctly identify the programming language, even when the GitHub Search API omits repository metadata.
-
-## Design Aesthetic (Neobrutalism)
-
-The UI was heavily customized to fit a modern **Neobrutalist** design system:
-- High contrast, unshaded primary colors (Bright Yellow, Red, Blue, Green).
-- Hard black borders (`3px solid #000`) and flat black offset shadows (`5px 5px 0px #000`).
-- Bold, utilitarian typography using **Space Grotesk** for headers and **JetBrains Mono** for technical tags.
-- Tactile interactive elements that physically "depress" when clicked (translating X/Y and reducing shadow offset).
-- A subtle radial grid background texture to emphasize the raw, structured feel.
+- **Global Issue Aggregation:** Concurrently fetches live issues from curated CNCF/LF projects and top GitHub repositories (>5k stars).
+- **Dynamic Filtering:**
+  - Foundation: CNCF, LF AI, Top GitHub
+  - Status: Available, Has PRs/Taken, Bookmarked
+  - Language: Go, TypeScript, Java, C++, Python, Rust
+  - Project: Dynamically generated list based on fetched results
+- **Persistent Bookmarking:** Save issues to `localStorage` for a personal backlog.
+- **UI State Persistence:** Search queries and filters survive page refreshes.
+- **Rate Limit Handling:** Accepts a GitHub Personal Access Token to increase API limits (60 → 5,000 req/hr).
+- **Language Detection:** Heuristic parsing of issue labels to detect language even when API metadata is missing.
 
 ## Tech Stack
 
-ContribHub is built entirely with vanilla web technologies to ensure maximum performance and simplicity:
-- **HTML5:** Semantic layout and structure.
-- **CSS3:** Custom variables, CSS Grid/Flexbox, and pure CSS Neobrutalist styling.
-- **Vanilla JavaScript (ES6+):** Asynchronous API fetching (`fetch`), DOM manipulation, Event Delegation, and `localStorage` integration. No external frameworks or bundlers are required.
+- **HTML5** — Semantic layout
+- **CSS3** — Custom properties, CSS Grid/Flexbox, Neobrutalist styling
+- **Vanilla JavaScript (ES6+)** — Async `fetch`, DOM manipulation, Event Delegation, `localStorage`
+- **No external frameworks or bundlers** — Maximum performance and simplicity
 
-## How to Run
+## Installation & Setup
 
-Because it uses standard web technologies, you can run it using any basic local HTTP server.
+Because ContribHub uses standard web technologies, you can run it using any basic local HTTP server.
+
+### Quick Start
 
 ```bash
 # Clone or navigate to the directory
 cd contrib-hub
 
-# Start a local python web server
+# Start a local Python web server
 python3 -m http.server 8000
 
 # Open your browser
 http://localhost:8000
 ```
+
+### Optional: Serve with Node.js
+
+```bash
+npx serve .
+```
+
+## Usage
+
+1. Open the app in your browser.
+2. (Optional) Enter a GitHub Personal Access Token in settings to increase rate limits.
+3. Use the filter bar to narrow issues by foundation, language, status, or project.
+4. Bookmark interesting issues for later.
+5. Click an issue card to open it on GitHub and start contributing.
+
+## Roadmap
+
+- [ ] Add sorting by date, comments, or label priority
+- [ ] Show issue age and time-to-close estimates
+- [ ] Display maintainer responsiveness metrics
+- [ ] Add dark/light theme toggle with persistence
+- [ ] Export bookmark list to JSON/CSV
+- [ ] Add PWA support for offline reading
+- [ ] Internationalization (i18n) support
+
+## Contributing
+
+We welcome contributions of all kinds! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+- Found a bug? [Open an issue](https://github.com/Dasmat13/contrib-hub/issues)
+- Want a new feature? [Start a discussion](https://github.com/Dasmat13/contrib-hub/issues)
+- Ready to code? Check out [good first issues](https://github.com/Dasmat13/contrib-hub/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
+
+## License
+
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
