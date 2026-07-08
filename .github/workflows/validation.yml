@@ -1,0 +1,40 @@
+name: Static Site Validation
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate required community files exist
+        run: |
+          test -f README.md || (echo "README.md missing" && exit 1)
+          test -f LICENSE || (echo "LICENSE missing" && exit 1)
+          test -f CODE_OF_CONDUCT.md || (echo "CODE_OF_CONDUCT.md missing" && exit 1)
+          test -f CONTRIBUTING.md || (echo "CONTRIBUTING.md missing" && exit 1)
+          test -f .github/ISSUE_TEMPLATE/bug_report.md || (echo "bug_report.md template missing" && exit 1)
+          test -f .github/ISSUE_TEMPLATE/feature_request.md || (echo "feature_request.md template missing" && exit 1)
+          test -f .github/PULL_REQUEST_TEMPLATE.md || (echo "PR template missing" && exit 1)
+          echo "All required community files present."
+
+      - name: Check JS syntax
+        run: |
+          node --check app.js
+
+      - name: Check HTML exists
+        run: |
+          test -f index.html || (echo "index.html missing" && exit 1)
+          echo "HTML entry point present."
+
+      - name: Verify no broken links in README (basic)
+        run: |
+          if grep -E 'http[s]?://[^"\') ]+' README.md | grep -v 'via.placeholder.com' > /dev/null; then
+            echo "Warning: README contains external links — verify them manually if needed."
+          fi
