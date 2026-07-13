@@ -51,6 +51,7 @@ const el = {
   statIssues: document.getElementById('statIssues'),
   statProjects: document.getElementById('statProjects'),
   lastUpdate: document.getElementById('lastUpdate'),
+  markAllRead: document.getElementById('markAllReadBtn'),
 };
 
 function setupProjectFilters() {
@@ -131,6 +132,24 @@ function bindEvents() {
     });
   });
 
+  // Mark all bookmarks as read
+  if (el.markAllRead) {
+    el.markAllRead.addEventListener('click', () => {
+      if (bookmarks.length === 0) return;
+      bookmarks = [];
+      saveBookmarks();
+      el.markAllRead.style.display = 'none';
+      renderIssues();
+    });
+  }
+
+  // Update mark-all-read visibility when bookmark filter is selected
+  const updateMarkAllReadVisibility = () => {
+    if (el.markAllRead) {
+      el.markAllRead.style.display = (bookmarks.length > 0 && filters.status === 'bookmarked') ? 'block' : 'none';
+    }
+  };
+
   // Bookmark delegation
   el.grid.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn-bookmark');
@@ -147,6 +166,7 @@ function bindEvents() {
       btn.classList.add('saved');
     }
     saveBookmarks();
+    updateMarkAllReadVisibility();
     
     if (filters.status === 'bookmarked' && !bookmarks.includes(id)) {
       renderIssues();
