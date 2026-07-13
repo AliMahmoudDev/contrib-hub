@@ -154,6 +154,39 @@ function bindEvents() {
   });
 }
 
+/**
+ * Wraps fetch with exponential backoff retry for transient GitHub API errors.
+ * Retries on 502, 503, and 504 status codes up to 3 attempts.
+ */
+async function fetchWithRetry(url, options = {}, retries = 3) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const response = await fetch(url, options);
+      if (response.ok) return response;
+
+      const status = response.status;
+      const isTransient = status === 502 || status === 503 || status === 504;
+
+      if (isTransient && attempt < retries) {
+        const delay = Math.min(1000 * Math.pow(2, attempt), 10000);
+        console.warn(`GitHub API returned ${status}, retrying in ${delay}ms (attempt ${attempt + 1}/${retries})`);
+        await new Promise(resolve => setTimeout(resolve, delay));
+        continue;
+      }
+
+      return response;
+    } catch (err) {
+      if (attempt < retries) {
+        const delay = Math.min(1000 * Math.pow(2, attempt), 10000);
+        console.warn(`Network error, retrying in ${delay}ms (attempt ${attempt + 1}/${retries})`);
+        await new Promise(resolve => setTimeout(resolve, delay));
+        continue;
+      }
+      throw err;
+    }
+  }
+}
+
 async function fetchIssues() {
   el.refresh.classList.add('spinning');
   el.rateLimit.style.display = 'none';
@@ -173,12 +206,12 @@ async function fetchIssues() {
     for (const chunk of chunks) {
       const reposStr = chunk.map(r => `repo:${r.owner}/${r.repo}`).join(' ');
       const q = encodeURIComponent(`is:issue is:open label:"good first issue" ${reposStr}`);
-      promises.push(fetch(`https://api.github.com/search/issues?q=${q}&sort=created&order=desc&per_page=30`, { headers }).then(r => r.json()));
+      promises.push(fetchWithRetry(`https://api.github.com/search/issues?q=${q}&sort=created&order=desc&per_page=30`, { headers }).then(r => r.json()));
     }
 
     // 2. Fetch Top GitHub global projects (stars > 5000)
     const globalQ = encodeURIComponent(`is:issue is:open label:"good first issue" stars:>5000`);
-    promises.push(fetch(`https://api.github.com/search/issues?q=${globalQ}&sort=created&order=desc&per_page=60`, { headers }).then(r => r.json()));
+    promises.push(fetchWithRetry(`https://api.github.com/search/issues?q=${globalQ}&sort=created&order=desc&per_page=60`, { headers }).then(r => r.json()));
 
     const results = await Promise.all(promises);
     
