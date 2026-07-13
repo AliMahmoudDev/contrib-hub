@@ -26,11 +26,11 @@
       </div>
 
       <div class="header-search">
-        <div class="search-wrap">
+        <div class="search-wrap" role="search">
           <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
           </svg>
-          <input id="searchInput" type="text" placeholder="Search issues, projects..." autocomplete="off" />
+          <input id="searchInput" type="text" placeholder="Search issues, projects..." autocomplete="off" aria-label="Search issues and projects" />
         </div>
       </div>
 
@@ -39,10 +39,10 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
-          <input id="tokenInput" type="password" placeholder="GitHub token (optional)" />
+          <input id="tokenInput" type="password" placeholder="GitHub token (optional)" aria-label="GitHub personal access token" />
         </div>
         <div id="lastUpdate" style="font-size: 12px; font-weight: 700; color: var(--text-2); text-transform: uppercase;"></div>
-        <button id="refreshBtn" class="btn-refresh" title="Refresh issues">
+        <button id="refreshBtn" class="btn-refresh" title="Refresh issues" aria-label="Refresh issues">
           <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
           </svg>
@@ -71,11 +71,11 @@
   <!-- Main -->
   <main class="main">
     <!-- Filters sidebar -->
-    <aside class="sidebar">
+    <aside class="sidebar" role="navigation" aria-label="Issue filters">
       <div class="filter-section">
         <h3 class="filter-title">Foundation</h3>
-        <div class="filter-group" id="foundationFilter">
-          <label class="filter-item active" data-filter="foundation" data-value="all">
+        <div class="filter-group" id="foundationFilter" role="radiogroup" aria-label="Filter by foundation">
+          <label class="filter-item active" data-filter="foundation" role="radio" aria-checked="true" data-value="all">
             <span class="filter-check"></span> All Foundations
           </label>
           <label class="filter-item" data-filter="foundation" data-value="CNCF">
@@ -94,7 +94,7 @@
 
       <div class="filter-section">
         <h3 class="filter-title">Status</h3>
-        <div class="filter-group" id="statusFilter">
+        <div class="filter-group" id="statusFilter" role="radiogroup" aria-label="Filter by status">
           <label class="filter-item active" data-filter="status" data-value="all">
             <span class="filter-check"></span> All Issues
           </label>
@@ -115,7 +115,7 @@
 
       <div class="filter-section">
         <h3 class="filter-title">Language</h3>
-        <div class="filter-group" id="langFilter">
+        <div class="filter-group" id="langFilter" role="radiogroup" aria-label="Filter by language">
           <label class="filter-item active" data-filter="lang" data-value="all">
             <span class="filter-check"></span> All Languages
           </label>
@@ -136,7 +136,7 @@
 
       <div class="filter-section">
         <h3 class="filter-title">Graduation</h3>
-        <div class="filter-group" id="graduationFilter">
+        <div class="filter-group" id="graduationFilter" role="radiogroup" aria-label="Filter by graduation">
           <label class="filter-item active" data-filter="graduation" data-value="all">
             <span class="filter-check"></span> All Levels
           </label>
@@ -157,7 +157,7 @@
 
       <div class="filter-section">
         <h3 class="filter-title">Project</h3>
-        <div class="filter-group scrollable" id="projectFilter">
+        <div class="filter-group scrollable" id="projectFilter" role="radiogroup" aria-label="Filter by project">
           <label class="filter-item active" data-filter="project" data-value="all">
             <span class="filter-check"></span> All Projects
           </label>
@@ -169,10 +169,10 @@
     <!-- Issues grid -->
     <section class="issues-panel">
       <div class="issues-header">
-        <div class="issues-count" id="issuesCount">Loading issues…</div>
+        <div class="issues-count" id="issuesCount" aria-live="polite" aria-atomic="true">Loading issues…</div>
         <div class="sort-wrap">
           <label class="sort-label">Sort:</label>
-          <select id="sortSelect" class="sort-select">
+          <select id="sortSelect" class="sort-select" aria-label="Sort issues by">
             <option value="newest">Most Recent</option>
             <option value="oldest">Oldest First</option>
             <option value="stars">Project Stars</option>
@@ -191,7 +191,7 @@
         <div class="skeleton-card"></div>
       </div>
 
-      <div id="emptyState" class="empty-state" style="display:none">
+      <div id="emptyState" class="empty-state" style="display:none" role="status"
         <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
         </svg>

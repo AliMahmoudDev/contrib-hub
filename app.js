@@ -82,8 +82,10 @@ function restoreFilterUI() {
     group.querySelectorAll('.filter-item').forEach(item => {
       if (item.getAttribute('data-value') === filters[type]) {
         item.classList.add('active');
+        item.setAttribute('aria-checked', 'true');
       } else {
         item.classList.remove('active');
+        item.setAttribute('aria-checked', 'false');
       }
     });
   });
@@ -122,8 +124,12 @@ function bindEvents() {
       const type = item.getAttribute('data-filter');
       const val = item.getAttribute('data-value');
       
-      group.querySelectorAll('.filter-item').forEach(el => el.classList.remove('active'));
+      group.querySelectorAll('.filter-item').forEach(el => {
+        el.classList.remove('active');
+        el.setAttribute('aria-checked', 'false');
+      });
       item.classList.add('active');
+      item.setAttribute('aria-checked', 'true');
       
       filters[type] = val;
       saveFilters();
