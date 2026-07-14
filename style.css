@@ -595,6 +595,7 @@ body {
   color: var(--text-1);
 }
 .card-meta-item svg { flex-shrink: 0; stroke-width: 2.5; }
+.card-meta-updated { color: var(--text-3); font-size: 13px; }
 
 .card-tags {
   display: flex;

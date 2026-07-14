@@ -222,6 +222,7 @@ async function fetchIssues() {
         url: issue.html_url,
         number: issue.number,
         createdAt: new Date(issue.created_at),
+        updatedAt: new Date(issue.updated_at),
         comments: issue.comments,
         labels: issue.labels.map(l => l.name),
         state: issue.state,
@@ -347,8 +348,12 @@ function renderIssues() {
           <div class="card-meta">
             <div class="card-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              ${timeAgo(issue.createdAt)}
+              opened ${timeAgo(issue.createdAt)}
             </div>
+            ${issue.updatedAt - issue.createdAt > 3600000 ? `
+            <div class="card-meta-item card-meta-updated">
+              updated ${timeAgo(issue.updatedAt)}
+            </div>` : ''}
             ${issue.comments > 0 ? `
             <div class="card-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
