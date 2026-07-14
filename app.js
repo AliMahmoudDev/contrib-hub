@@ -152,6 +152,33 @@ function bindEvents() {
       renderIssues();
     }
   });
+
+  // Copy title delegation
+  el.grid.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.btn-copy-title');
+    if (!btn) return;
+    
+    e.preventDefault();
+    e.stopPropagation();
+    const title = btn.getAttribute('data-title');
+    try {
+      await navigator.clipboard.writeText(title);
+      btn.classList.add('copied');
+      setTimeout(() => btn.classList.remove('copied'), 1500);
+    } catch {
+      // Fallback for older browsers
+      const ta = document.createElement('textarea');
+      ta.value = title;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.classList.add('copied');
+      setTimeout(() => btn.classList.remove('copied'), 1500);
+    }
+  });
 }
 
 async function fetchIssues() {
@@ -337,6 +364,9 @@ function renderIssues() {
         </div>
         
         <h3 class="card-title">${issue.title}</h3>
+        <button class="btn-copy-title" data-title="${issue.title.replace(/"/g, '&quot;')}" title="Copy issue title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
         
         <div class="card-tags">
           ${issue.lang ? `<span class="tag tag-${issue.lang}">${issue.lang}</span>` : ''}

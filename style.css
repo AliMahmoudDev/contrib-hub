@@ -568,6 +568,43 @@ body {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  flex: 1;
+}
+
+.btn-copy-title {
+  position: absolute;
+  top: 16px;
+  right: 60px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFF;
+  border: var(--border-width) solid var(--border);
+  box-shadow: 2px 2px 0 0 var(--border);
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.15s, transform var(--transition), box-shadow var(--transition);
+  color: var(--text-3);
+}
+.issue-card:hover .btn-copy-title {
+  opacity: 1;
+}
+.btn-copy-title:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 0 var(--border);
+  background: var(--accent-4);
+  color: var(--text-1);
+}
+.btn-copy-title:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--border);
+}
+.btn-copy-title.copied {
+  background: var(--accent-4);
+  color: var(--text-1);
 }
 
 .card-footer {
